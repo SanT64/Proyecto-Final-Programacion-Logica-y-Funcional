@@ -2,6 +2,8 @@
 
 Una pagina web sencilla hecha con HTML, CSS y JavaScript que muestra paso a paso como funciona el algoritmo **Merge Sort** ordenando lecturas de energia (Eolica y Solar).
 
+**Pagina en vivo:** https://proyectofinalprogramacion.vercel.app/
+
 ## Como funciona
 
 El programa toma varias lecturas que estan desordenadas y las acomoda por hora (de mas temprano a mas tarde). Si dos lecturas tienen la misma hora, pone primero la que tiene menos potencia (MW).
@@ -24,4 +26,6 @@ En pantalla se ve como primero parte los grupos a la mitad hasta dejar cada tarj
 
 ## Como abrirlo
 
-No necesitas instalar nada. Solo descarga la carpeta y abre el archivo `index.html` con doble clic en cualquier navegador.
+Puedes entrar directamente desde aqui: https://proyectofinalprogramacion.vercel.app/
+
+O si lo quieres abrir en tu computadora, solo descarga la carpeta y dale doble clic al archivo `index.html`.
