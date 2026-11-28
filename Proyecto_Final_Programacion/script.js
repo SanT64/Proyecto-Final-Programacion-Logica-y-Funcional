@@ -17,10 +17,10 @@ function limitar(input, min, max, campo) {
   const val = parseInt(input.value);
 
   if (isNaN(val) || val < min) {
-    alert(`Ojo, en ${campo} lo mínimo es ${min}. Ya lo ajuste por ti.`);
+    alert(`Ojo, en ${campo} lo minimo es ${min}. Ya lo ajuste por ti.`);
     input.value = min;
   } else if (val > max) {
-    alert(`Ojo, en ${campo} lo máximo es ${max}. Ya lo ajuste por ti.`);
+    alert(`Ojo, en ${campo} lo maximo es ${max}. Ya lo ajuste por ti.`);
     input.value = max;
   }
 }
@@ -29,7 +29,7 @@ function fijarMinimo(input, min) {
   if (input.value === "") input.value = min;
 }
 
-// Cronómetro 00:00
+// Cronometro 00:00
 function iniciarCronometro() {
   clearInterval(reloj);
   reloj = setInterval(() => {
@@ -140,7 +140,7 @@ function dibujarNivel(titulo, grupos) {
   return html + `</div></div>`;
 }
 
-// Control de animación y pausa
+// Control de animacion y pausa
 async function paso(mensaje, id) {
   if (id !== idEjecucion) throw "cancelado";
   document.getElementById("estado").innerText = mensaje;
@@ -242,7 +242,7 @@ async function merge(izq, der, nivel, id) {
 
     const mensaje = izq[i].hora === der[j].hora
       ? `Empate en ${izq[i].hora}, desempatando por potencia: ${izq[i].mw} MW vs ${der[j].mw} MW...`
-      : `Viendo cuál pasó primero: ${izq[i].hora} o ${der[j].hora}...`;
+      : `Viendo cual paso primero: ${izq[i].hora} o ${der[j].hora}...`;
     await paso(mensaje, id);
 
     // Ordena por hora; si es la misma hora, pone primero el de menor MW para que el mayor quede a la derecha
