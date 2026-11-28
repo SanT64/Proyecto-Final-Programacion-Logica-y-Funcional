@@ -17,10 +17,10 @@ function limitar(input, min, max, campo) {
   const val = parseInt(input.value);
 
   if (isNaN(val) || val < min) {
-    alert(`Ojo, en ${campo} lo mínimo es ${min}. Ya lo ajusté por ti.`);
+    alert(`Ojo, en ${campo} lo mínimo es ${min}. Ya lo ajuste por ti.`);
     input.value = min;
   } else if (val > max) {
-    alert(`Ojo, en ${campo} lo máximo es ${max}. Ya lo ajusté por ti.`);
+    alert(`Ojo, en ${campo} lo máximo es ${max}. Ya lo ajuste por ti.`);
     input.value = max;
   }
 }
@@ -54,7 +54,7 @@ function agregarDato() {
 
   const hora = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
   datos.push({ fuente, hora, mw });
-  reiniciarVista("Listo, ya se agregó la lectura.");
+  reiniciarVista("Listo, ya se agrego la lectura.");
 }
 
 function cargarEjemplo() {
@@ -64,7 +64,7 @@ function cargarEjemplo() {
   const horas = ["09:15", "08:10", "08:45", "08:10", "09:40", "08:30"];
 
   datos = horas.map((hora, i) => ({
-    fuente: i % 2 === 0 ? "Eólico" : "Solar",
+    fuente: i % 2 === 0 ? "Eolico" : "Solar",
     hora: hora,
     mw: Math.floor(Math.random() * 60) + 30
   }));
@@ -77,7 +77,7 @@ function limpiarTodo() {
   ejecutando = false;
   pausado = false;
   datos = [];
-  reiniciarVista("Ya quedó limpio. Agrega tus datos arriba.");
+  reiniciarVista("Ya quedo limpio. Agrega tus datos arriba.");
 }
 
 function reiniciarVista(mensaje) {
@@ -99,12 +99,12 @@ function dibujar() {
   let html = "";
 
   filasDiv.forEach((grupos, i) => {
-    html += dibujarNivel(i === 0 ? "Datos Originales" : `División Nivel ${i}`, grupos);
+    html += dibujarNivel(i === 0 ? "Datos Originales" : `Division Nivel ${i}`, grupos);
   });
 
   filasFus.forEach((grupos, i) => {
     if (grupos) {
-      const titulo = i === filasFus.length - 1 ? "Resultado Final Ordenado" : `Fusión Nivel ${i + 1}`;
+      const titulo = i === filasFus.length - 1 ? "Resultado Final Ordenado" : `Fusion Nivel ${i + 1}`;
       html += dibujarNivel(titulo, grupos);
     }
   });
@@ -121,7 +121,7 @@ function dibujarNivel(titulo, grupos) {
     html += `<div class="grupo ${grupo.tipo || ""} ${anim}">`;
 
     grupo.forEach(item => {
-      const icono = item.fuente === "Eólico" ? "🌬️" : "☀️";
+      const icono = item.fuente === "Eolico" ? "🌬️" : "☀️";
       const animItem = item.nueva ? "entrada" : "";
       item.nueva = false;
 
@@ -266,14 +266,14 @@ async function merge(izq, der, nivel, id) {
     izq[i].estado = "usado";
     fusionado.push({ ...izq[i++], estado: "ordenado", nueva: true });
     document.getElementById("movimientos").innerText = ++movimientos;
-    await paso("Bajando el que sobró de la izquierda...", id);
+    await paso("Bajando el que sobro de la izquierda...", id);
   }
 
   while (j < der.length) {
     der[j].estado = "usado";
     fusionado.push({ ...der[j++], estado: "ordenado", nueva: true });
     document.getElementById("movimientos").innerText = ++movimientos;
-    await paso("Bajando el que sobró de la derecha...", id);
+    await paso("Bajando el que sobro de la derecha...", id);
   }
 
   izq.tipo = der.tipo = "";
