@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Merge Sort - Red Energética</title>
+  <link rel="icon" type="image/png" href="recursos/Shinjiro_Icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Subestación SCADA: Fusión con Merge Sort</h1>
+  <p class="subtitulo">Ordenamiento cronológico de lecturas (Parque Eólico y Solar)</p>
+
+  <!-- 1. Entrada de datos personalizados -->
+  <div class="panel fila-controles">
+    <label>Fuente:
+      <select id="fuente">
+        <option value="Eólico">🌬️ Eólico</option>
+        <option value="Solar">☀️ Solar</option>
+      </select>
+    </label>
+
+    <label>Hora:
+      <input type="number" id="hora" min="0" max="23" value="8" oninput="limitar(this, 0, 23, 'Hora')" onblur="fijarMinimo(this, 0)"> :
+      <input type="number" id="minuto" min="0" max="59" value="30" oninput="limitar(this, 0, 59, 'Minutos')" onblur="fijarMinimo(this, 0)">
+    </label>
+
+    <label>Potencia (MW):
+      <input type="number" id="mw" min="1" max="100" value="50" oninput="limitar(this, 1, 100, 'Potencia (MW)')" onblur="fijarMinimo(this, 1)">
+    </label>
+
+    <button class="btn-verde" onclick="agregarDato()">+ Agregar</button>
+    <button class="btn-gris" onclick="cargarEjemplo()">Cargar Datos del Problema</button>
+    <button class="btn-rojo" onclick="limpiarTodo()">Limpiar</button>
+  </div>
+
+  <!-- 2. Controles y métricas -->
+  <div class="panel">
+    <div class="fila-controles">
+      <button class="btn-azul" onclick="iniciarOrdenamiento()">Ejecutar Ordenamiento</button>
+      <button class="btn-naranja" onclick="pausarOrdenamiento()">Pausar</button>
+      <label>Velocidad: <input type="range" id="velocidad" min="100" max="1000" value="550"></label>
+    </div>
+
+    <div class="metricas">
+      <div>Comparaciones: <strong id="comparaciones">0</strong></div>
+      <div>Desplazamientos: <strong id="movimientos">0</strong></div>
+      <div>Tiempo: <strong id="tiempo">00:00</strong></div>
+    </div>
+  </div>
+
+  <!-- 3. Visualización hacia abajo -->
+  <div class="panel">
+    <div class="barra-estado">
+      <div class="leyenda">
+        <span><i class="cuadro color-izq"></i> Sub-arreglo Izquierdo</span>
+        <span><i class="cuadro color-der"></i> Sub-arreglo Derecho</span>
+        <span><i class="cuadro color-comp"></i> Comparando</span>
+        <span><i class="cuadro color-ord"></i> Ordenado</span>
+      </div>
+      <p id="estado">Agrega tus datos arriba o dale a "Ejecutar Ordenamiento".</p>
+    </div>
+
+    <div id="arbol"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
