@@ -1,29 +1,27 @@
 # Monitor Energetico: Fusion con Merge Sort
 
-Interfaz web interactiva desarrollada con HTML, CSS y JavaScript puro que simula el algoritmo **Merge Sort** aplicado a la sincronizacion cronologica de lecturas energeticas provenientes de dos fuentes distribuidas: un **Parque Eolico** y un **Parque Solar**.
+Una pagina web sencilla hecha con HTML, CSS y JavaScript que muestra paso a paso como funciona el algoritmo **Merge Sort** ordenando lecturas de energia (Eolica y Solar).
 
-## Caso de Uso
+## Como funciona
 
-En una red electrica con generacion distribuida, los paquetes de telemetria (fuente, hora de registro y potencia en MW) pueden llegar desordenados. Este simulador aplica el enfoque *Divide y Venceras* de Merge Sort para:
+El programa toma varias lecturas que estan desordenadas y las acomoda por hora (de mas temprano a mas tarde). Si dos lecturas tienen la misma hora, pone primero la que tiene menos potencia (MW).
 
-1. **Dividir** el bloque de lecturas recursivamente a la mitad hasta obtener elementos individuales.
-2. **Fusionar** los sub-arreglos ordenandolos cronologicamente (`HH:MM`). En caso de empate en la hora, desempata por potencia (`MW`) de menor a mayor, conservando la estabilidad del algoritmo.
+En pantalla se ve como primero parte los grupos a la mitad hasta dejar cada tarjeta sola, y despues las va juntando en orden hasta tener el resultado final.
 
-## Caracteristicas Principales
+## Que puedes hacer
 
-* **Datos personalizados:** Permite agregar lecturas manuales eligiendo fuente (Eolico o Solar), hora en formato 24h y potencia (1 a 100 MW), con validacion automatica de rangos.
-* **Datos de prueba:** Incluye un boton para cargar un caso predefinido con empates de horario.
-* **Visualizacion descendente:** Muestra paso a paso los niveles de division y fusion hacia abajo, resaltando los sub-arreglos izquierdo, derecho, elementos en comparacion y lecturas ordenadas.
-* **Controles de simulacion:** Botones para ejecutar, pausar/reanudar, limpiar datos y ajustar la velocidad de animacion.
-* **Metricas en tiempo real:** Contador de comparaciones, desplazamientos en fusion y cronometro en vivo (`00:00`).
+* **Agregar tus datos:** Eliges si la fuente es Eolica o Solar, pones la hora, los minutos y la potencia (de 1 a 100 MW).
+* **Usar datos de prueba:** Con el boton *Cargar Datos del Problema* se llenan 6 lecturas listas para probar.
+* **Controlar la animacion:** Puedes ejecutar, pausar, limpiar la pantalla o mover la barra de velocidad para verlo mas rapido o mas lento.
+* **Ver contadores:** Arriba te va mostrando cuantas comparaciones hace, cuantos movimientos realiza y el tiempo que tarda.
 
-## Estructura del Proyecto
+## Archivos del proyecto
 
-```text
-proyecto-mergesort/
-├── index.html
-├── styles.css
-├── script.js
-├── README.md
-└── recursos/
-    └── Shinjiro_Icon.png
+* `index.html` - La estructura de la pagina.
+* `styles.css` - Los colores, tarjetas y animaciones.
+* `script.js` - La logica del Merge Sort y los botones.
+* `recursos/` - Carpeta donde esta el icono de la pestana.
+
+## Como abrirlo
+
+No necesitas instalar nada. Solo descarga la carpeta y abre el archivo `index.html` con doble clic en cualquier navegador.
