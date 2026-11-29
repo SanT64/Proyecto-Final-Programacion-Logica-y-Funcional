@@ -7,20 +7,18 @@ body {
   padding: 0 15px;
 }
 
-h1 {
-  text-align: center;
-  color: #1e3a5f;
-  margin-bottom: 4px;
-}
+h1, .subtitulo, #estado, .nivel-titulo { text-align: center; }
+h1, #estado { color: #1e3a5f; }
+
+h1 { margin-bottom: 4px; }
 
 .subtitulo {
-  text-align: center;
   color: #555;
   margin-bottom: 18px;
 }
 
 .panel {
-  background: white;
+  background-color: white;
   border: 1px solid #ddd;
   border-radius: 8px;
   padding: 14px;
@@ -45,7 +43,7 @@ select, input[type="number"] {
   font-size: 13px;
 }
 
-input[type="number"] { width: 44px; }
+input[type="number"] { width: 46px; }
 
 button {
   padding: 7px 11px;
@@ -66,6 +64,8 @@ button:hover { opacity: 0.9; }
 
 .metricas {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: space-around;
   margin-top: 12px;
   padding-top: 10px;
@@ -92,15 +92,8 @@ button:hover { opacity: 0.9; }
   vertical-align: middle;
 }
 
-.color-izq  { background-color: #e0f2fe; }
-.color-der  { background-color: #fef3c7; }
-.color-comp { background-color: #fecaca; }
-.color-ord  { background-color: #dcfce7; }
-
 #estado {
-  text-align: center;
   font-weight: bold;
-  color: #1e3a5f;
   margin: 4px 0 0 0;
 }
 
@@ -112,7 +105,6 @@ button:hover { opacity: 0.9; }
 }
 
 .nivel-titulo {
-  text-align: center;
   font-size: 12px;
   color: #666;
   margin-bottom: 8px;
@@ -126,18 +118,14 @@ button:hover { opacity: 0.9; }
   border: 2px dashed #94a3b8;
   border-radius: 8px;
   background-color: #f8fafc;
-  min-width: 78px;
-  min-height: 70px;
+  min-width: 90px;
+  min-height: 85px;
   transition: 0.25s;
 }
 
-.grupo-izq { background-color: #e0f2fe; border-color: #0284c7; }
-.grupo-der { background-color: #fef3c7; border-color: #d97706; }
-.grupo-ord { background-color: #f0fdf4; border-color: #16a34a; }
-
 .tarjeta {
   width: 78px;
-  background: white;
+  background-color: white;
   border: 2px solid #cbd5e1;
   border-radius: 6px;
   padding: 6px 4px;
@@ -147,12 +135,17 @@ button:hover { opacity: 0.9; }
 }
 
 .hora { font-size: 15px; font-weight: bold; margin: 4px 0; }
-.barra { background: #e5e7eb; height: 7px; border-radius: 4px; margin: 4px; overflow: hidden; }
-.relleno { height: 100%; background: #3b82f6; }
+.barra { background-color: #e5e7eb; height: 7px; border-radius: 4px; margin: 4px; overflow: hidden; }
+.relleno { height: 100%; background-color: #3b82f6; }
 
-/* Estados y animacion suave */
-.comparando { background-color: #fecaca; border-color: #dc2626; transform: scale(1.06); }
-.ordenado   { background-color: #dcfce7; border-color: #16a34a; }
+/* Colores de grupos, leyenda y estados */
+.color-izq, .grupo-izq   { background-color: #e0f2fe; border-color: #0284c7; }
+.color-der, .grupo-der   { background-color: #fef3c7; border-color: #d97706; }
+.color-comp, .comparando { background-color: #fecaca; border-color: #dc2626; }
+.color-ord, .ordenado    { background-color: #dcfce7; border-color: #16a34a; }
+.grupo-ord               { background-color: #f0fdf4; border-color: #16a34a; }
+
+.comparando { transform: scale(1.06); }
 .usado      { opacity: 0.35; }
 .entrada    { animation: bajarSuave 0.3s ease-out; }
 

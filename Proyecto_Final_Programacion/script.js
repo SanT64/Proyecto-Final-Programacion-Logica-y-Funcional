@@ -5,41 +5,35 @@ let maxNivel = 0;
 
 let comparaciones = 0;
 let movimientos = 0;
+let tiempoReal = 0;
 let pausado = false;
 let ejecutando = false;
 let idEjecucion = 0;
-let reloj = null;
-let tiempoMs = 0;
 
 // Ajusta el valor al rango permitido y avisa si se pasa
-function limitar(input, min, max, campo) {
+function limitar(input, campo) {
   if (input.value === "") return;
-  const val = parseInt(input.value);
+  const val = Number(input.value);
+  const min = Number(input.min);
+  const max = Number(input.max);
 
   if (isNaN(val) || val < min) {
-    alert(`Ojo, en ${campo} lo minimo es ${min}. Ya lo ajuste por ti.`);
+    alert(`Ojo, en ${campo} el valor minimo es ${min}. Se ajustara automaticamente`);
     input.value = min;
   } else if (val > max) {
-    alert(`Ojo, en ${campo} lo maximo es ${max}. Ya lo ajuste por ti.`);
+    alert(`Ojo, en ${campo} el valor maximo es ${max}. Se ajustara automaticamente`);
     input.value = max;
   }
 }
 
-function fijarMinimo(input, min) {
-  if (input.value === "") input.value = min;
+function fijarMinimo(input) {
+  if (input.value === "") input.value = input.min;
 }
 
-// Cronometro 00:00
-function iniciarCronometro() {
-  clearInterval(reloj);
-  reloj = setInterval(() => {
-    if (!pausado) {
-      tiempoMs += 10;
-      const seg = String(Math.floor(tiempoMs / 1000)).padStart(2, "0");
-      const cent = String(Math.floor((tiempoMs % 1000) / 10)).padStart(2, "0");
-      document.getElementById("tiempo").innerText = `${seg}:${cent}`;
-    }
-  }, 10);
+function cancelarEjecucion() {
+  idEjecucion++;
+  ejecutando = false;
+  pausado = false;
 }
 
 // Botones de datos
@@ -50,7 +44,11 @@ function agregarDato() {
   const fuente = document.getElementById("fuente").value;
   const h = parseInt(document.getElementById("hora").value) || 0;
   const m = parseInt(document.getElementById("minuto").value) || 0;
-  const mw = parseInt(document.getElementById("mw").value) || 1;
+  const mw = Number(document.getElementById("mw").value);
+
+  if (!Number.isInteger(mw) || mw < 1) {
+    return alert("La potencia debe ser un numero entero entre 1 y 500 MW.");
+  }
 
   const hora = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
   datos.push({ fuente, hora, mw });
@@ -58,35 +56,32 @@ function agregarDato() {
 }
 
 function cargarEjemplo() {
-  idEjecucion++;
-  ejecutando = false;
-  pausado = false;
-  const horas = ["09:15", "08:10", "08:45", "08:10", "09:40", "08:30"];
+  cancelarEjecucion();
 
-  datos = horas.map((hora, i) => ({
-    fuente: i % 2 === 0 ? "Eolico" : "Solar",
-    hora: hora,
-    mw: Math.floor(Math.random() * 60) + 30
-  }));
+  datos = [
+    { fuente: "Eolico", hora: "09:15", mw: 320 },
+    { fuente: "Solar", hora: "08:10", mw: 410 },
+    { fuente: "Eolico", hora: "08:45", mw: 260 },
+    { fuente: "Solar", hora: "08:10", mw: 190 },
+    { fuente: "Eolico", hora: "09:40", mw: 475 },
+    { fuente: "Solar", hora: "08:30", mw: 295 }
+  ];
 
   reiniciarVista("Datos listos. Dale a 'Ejecutar Ordenamiento' para empezar.");
 }
 
 function limpiarTodo() {
-  idEjecucion++;
-  ejecutando = false;
-  pausado = false;
+  cancelarEjecucion();
   datos = [];
   reiniciarVista("Ya quedo limpio. Agrega tus datos arriba.");
 }
 
 function reiniciarVista(mensaje) {
-  clearInterval(reloj);
-  tiempoMs = comparaciones = movimientos = 0;
+  comparaciones = movimientos = tiempoReal = 0;
 
   document.getElementById("comparaciones").innerText = "0";
   document.getElementById("movimientos").innerText = "0";
-  document.getElementById("tiempo").innerText = "00:00";
+  document.getElementById("tiempo").innerText = "0.000 ms";
   document.getElementById("estado").innerText = mensaje;
 
   filasDiv = datos.length ? [[datos.map(d => ({ ...d }))]] : [];
@@ -129,7 +124,7 @@ function dibujarNivel(titulo, grupos) {
         <div class="tarjeta ${item.estado || ""} ${animItem}">
           <div>${icono} ${item.fuente}</div>
           <div class="hora">${item.hora}</div>
-          <div class="barra"><div class="relleno" style="width:${item.mw}%"></div></div>
+          <div class="barra"><div class="relleno" style="width:${(item.mw / 500) * 100}%"></div></div>
           <div>${item.mw} MW</div>
         </div>`;
     });
@@ -138,6 +133,12 @@ function dibujarNivel(titulo, grupos) {
   });
 
   return html + `</div></div>`;
+}
+
+// Suma solo el tiempo real del algoritmo sin contar pausas ni velocidad
+function sumarTiempo(inicio) {
+  tiempoReal += performance.now() - inicio;
+  document.getElementById("tiempo").innerText = `${tiempoReal.toFixed(3)} ms`;
 }
 
 // Control de animacion y pausa
@@ -175,27 +176,17 @@ async function iniciarOrdenamiento() {
 
   ejecutando = true;
   pausado = false;
-  comparaciones = movimientos = tiempoMs = 0;
-  document.getElementById("comparaciones").innerText = "0";
-  document.getElementById("movimientos").innerText = "0";
-  document.getElementById("tiempo").innerText = "00:00";
+  reiniciarVista("Iniciando ordenamiento...");
 
   const idActual = ++idEjecucion;
   maxNivel = Math.ceil(Math.log2(datos.length));
-  filasDiv = [[datos.map(d => ({ ...d }))]];
-  filasFus = [];
-  dibujar();
-  iniciarCronometro();
 
   try {
     await mergeSort(filasDiv[0][0], 0, idActual);
     document.getElementById("estado").innerText = "¡Listo! Ya quedaron todos ordenados por hora y potencia.";
   } catch (e) {
   } finally {
-    if (idActual === idEjecucion) {
-      clearInterval(reloj);
-      ejecutando = false;
-    }
+    if (idActual === idEjecucion) ejecutando = false;
   }
 }
 
@@ -203,6 +194,7 @@ async function iniciarOrdenamiento() {
 async function mergeSort(grupo, nivel, id) {
   if (grupo.length <= 1) return grupo;
 
+  const t0 = performance.now();
   const medio = Math.floor(grupo.length / 2);
   const izq = grupo.slice(0, medio).map(d => ({ ...d, estado: "" }));
   const der = grupo.slice(medio).map(d => ({ ...d, estado: "" }));
@@ -211,6 +203,7 @@ async function mergeSort(grupo, nivel, id) {
   grupo.forEach(d => d.estado = "usado");
   if (!filasDiv[nivel + 1]) filasDiv[nivel + 1] = [];
   filasDiv[nivel + 1].push(izq, der);
+  sumarTiempo(t0);
 
   await paso("Partiendo este grupo a la mitad...", id);
 
@@ -232,6 +225,15 @@ async function merge(izq, der, nivel, id) {
   fusionado.tipo = "grupo-ord";
   filasFus[fila].push(fusionado);
 
+  async function bajarTarjeta(lista, idx, mensaje, t0) {
+    lista[idx].estado = "usado";
+    fusionado.push({ ...lista[idx], estado: "ordenado", nueva: true });
+    sumarTiempo(t0);
+
+    document.getElementById("movimientos").innerText = ++movimientos;
+    await paso(mensaje, id);
+  }
+
   await paso("Juntando el grupo izquierdo y el derecho...", id);
 
   let i = 0, j = 0;
@@ -245,35 +247,25 @@ async function merge(izq, der, nivel, id) {
       : `Viendo cual paso primero: ${izq[i].hora} o ${der[j].hora}...`;
     await paso(mensaje, id);
 
+    const t0 = performance.now();
     // Ordena por hora; si es la misma hora, pone primero el de menor MW para que el mayor quede a la derecha
     const vaPrimeroIzq = izq[i].hora < der[j].hora || (izq[i].hora === der[j].hora && izq[i].mw <= der[j].mw);
 
     if (vaPrimeroIzq) {
-      izq[i].estado = "usado";
       der[j].estado = "";
-      fusionado.push({ ...izq[i++], estado: "ordenado", nueva: true });
+      await bajarTarjeta(izq, i++, "Bajando la lectura al bloque ordenado...", t0);
     } else {
-      der[j].estado = "usado";
       izq[i].estado = "";
-      fusionado.push({ ...der[j++], estado: "ordenado", nueva: true });
+      await bajarTarjeta(der, j++, "Bajando la lectura al bloque ordenado...", t0);
     }
-
-    document.getElementById("movimientos").innerText = ++movimientos;
-    await paso("Bajando la lectura al bloque ordenado...", id);
   }
 
   while (i < izq.length) {
-    izq[i].estado = "usado";
-    fusionado.push({ ...izq[i++], estado: "ordenado", nueva: true });
-    document.getElementById("movimientos").innerText = ++movimientos;
-    await paso("Bajando el que sobro de la izquierda...", id);
+    await bajarTarjeta(izq, i++, "Bajando el que sobro de la izquierda...", performance.now());
   }
 
   while (j < der.length) {
-    der[j].estado = "usado";
-    fusionado.push({ ...der[j++], estado: "ordenado", nueva: true });
-    document.getElementById("movimientos").innerText = ++movimientos;
-    await paso("Bajando el que sobro de la derecha...", id);
+    await bajarTarjeta(der, j++, "Bajando el que sobro de la derecha...", performance.now());
   }
 
   izq.tipo = der.tipo = "";

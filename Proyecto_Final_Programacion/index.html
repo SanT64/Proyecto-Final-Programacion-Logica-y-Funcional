@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Merge Sort - Red Energetica</title>
+  <title>Monitor Energetico: Ordenamiento con Merge Sort</title>
   <link rel="icon" type="image/png" href="recursos/Shinjiro_Icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <h1>Monitor Energetico: Fusion con Merge Sort</h1>
+  <h1>Monitor Energetico: Ordenamiento con Merge Sort</h1>
   <p class="subtitulo">Ordenamiento cronologico de lecturas (Parque Eolico y Solar)</p>
 
   <!-- 1. Entrada de datos personalizados -->
@@ -20,13 +20,15 @@
       </select>
     </label>
 
-    <label>Hora:
-      <input type="number" id="hora" min="0" max="23" value="8" oninput="limitar(this, 0, 23, 'Hora')" onblur="fijarMinimo(this, 0)"> :
-      <input type="number" id="minuto" min="0" max="59" value="30" oninput="limitar(this, 0, 59, 'Minutos')" onblur="fijarMinimo(this, 0)">
-    </label>
+    <div>
+      <label>Hora:
+        <input type="number" id="hora" min="0" max="23" value="8" oninput="limitar(this, 'Hora')" onblur="fijarMinimo(this)">
+      </label> :
+      <input type="number" id="minuto" min="0" max="59" value="30" aria-label="Minutos" oninput="limitar(this, 'Minutos')" onblur="fijarMinimo(this)">
+    </div>
 
     <label>Potencia (MW):
-      <input type="number" id="mw" min="1" max="100" value="50" oninput="limitar(this, 1, 100, 'Potencia (MW)')" onblur="fijarMinimo(this, 1)">
+      <input type="number" id="mw" min="1" max="500" value="250" oninput="limitar(this, 'Potencia (MW)')" onblur="fijarMinimo(this)">
     </label>
 
     <button class="btn-verde" onclick="agregarDato()">+ Agregar</button>
@@ -45,7 +47,7 @@
     <div class="metricas">
       <div>Comparaciones: <strong id="comparaciones">0</strong></div>
       <div>Desplazamientos: <strong id="movimientos">0</strong></div>
-      <div>Tiempo: <strong id="tiempo">00:00</strong></div>
+      <div>Tiempo: <strong id="tiempo">0.000 ms</strong></div>
     </div>
   </div>
 
